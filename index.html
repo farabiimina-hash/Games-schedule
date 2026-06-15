@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برنامه بازی‌ها | تقویم ورزشی</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&amp;display=swap');
+    
+    body {
+        font-family: 'Vazirmatn', sans-serif;
+    }
+    
+    .nav-link {
+        transition: all 0.2s ease;
+    }
+    
+    .nav-link:hover {
+        color: #6366f1;
+    }
+    
+    .match-table {
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    }
+    
+    .section-title {
+        font-size: 2.1rem;
+        line-height: 1.1;
+        font-weight: 700;
+        position: relative;
+    }
+    
+    .content-paragraph {
+        font-size: 1.05rem;
+        line-height: 1.85;
+        color: #374151;
+    }
+    
+    .league-badge {
+        background: linear-gradient(90deg, #1e3a8a, #312e81);
+        color: white;
+        padding: 4px 14px;
+        border-radius: 9999px;
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+    
+    .schedule-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .schedule-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-x-3">
+                    <div class="w-11 h-11 bg-indigo-700 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-calendar-alt text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-3xl tracking-tighter text-slate-900">تقویم ورزشی</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-x-9 text-sm font-medium">
+                    [برنامه هفتگی](#weekly)
+                    [لیگ‌ها](#leagues)
+                    [مسابقات مهم](#important)
+                    [راهنما](#tips)
+                </div>
+                
+                <div>
+                    <button class="px-6 py-3 bg-indigo-700 hover:bg-indigo-800 transition-colors text-white text-sm font-medium rounded-2xl flex items-center gap-x-2">
+                        <i class="fa-solid fa-download"></i>
+                        <span>دانلود PDF</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="max-w-screen-2xl mx-auto px-8 pt-16 pb-12 bg-white">
+        <div class="max-w-3xl">
+            <div class="inline-block px-4 py-1.5 bg-indigo-100 text-indigo-700 rounded-3xl text-sm font-medium mb-6">
+                به‌روز شده • ۱۵ بهمن ۱۴۰۳
+            </div>
+            <h1 class="text-6xl font-bold tracking-tighter text-slate-900 leading-none mb-6">
+                برنامه کامل<br>بازی‌های ورزشی
+            </h1>
+            <p class="text-xl text-slate-600 max-w-lg">
+                تمام مسابقات لیگ برتر، لیگ قهرمانان آسیا، جام حذفی و رقابت‌های بین‌المللی در یک تقویم منظم و دقیق
+            </p>
+        </div>
+    </div>
+
+    <!-- Weekly Schedule -->
+    <div id="weekly" class="max-w-screen-2xl mx-auto px-8 py-14">
+        <div class="flex items-end justify-between mb-8">
+            <div>
+                <h2 class="section-title text-slate-900">برنامه هفتگی</h2>
+                <p class="text-slate-500 mt-2">از ۱۵ تا ۲۲ بهمن ۱۴۰۳</p>
+            </div>
+        </div>
+
+        <div class="match-table bg-white border border-slate-200 rounded-3xl overflow-hidden">
+            <table class="w-full">
+                <thead>
+                    <tr class="bg-slate-100 text-slate-600 text-sm">
+                        <th class="py-4 px-8 text-right font-medium">تاریخ و ساعت</th>
+                        <th class="py-4 px-6 text-right font-medium">مسابقه</th>
+                        <th class="py-4 px-6 text-right font-medium">لیگ</th>
+                        <th class="py-4 px-8 text-right font-medium">محل برگزاری</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-sm">
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-5 px-8">۱۵ بهمن - ۱۹:۳۰</td>
+                        <td class="py-5 px-6 font-medium">پرسپولیس - تراکتور</td>
+                        <td class="py-5 px-6"><span class="league-badge">لیگ برتر</span></td>
+                        <td class="py-5 px-8 text-slate-500">ورزشگاه آزادی</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-5 px-8">۱۶ بهمن - ۱۸:۰۰</td>
+                        <td class="py-5 px-6 font-medium">استقلال - سپاهان</td>
+                        <td class="py-5 px-6"><span class="league-badge">لیگ برتر</span></td>
+                        <td class="py-5 px-8 text-slate-500">ورزشگاه نقش جهان</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-5 px-8">۱۸ بهمن - ۲۱:۰۰</td>
+                        <td class="py-5 px-6 font-medium">النصر - الهلال</td>
+                        <td class="py-5 px-6"><span class="league-badge">لیگ قهرمانان آسیا</span></td>
+                        <td class="py-5 px-8 text-slate-500">ورزشگاه ملک فهد</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Long Content Section -->
+    <div id="leagues" class="max-w-screen-2xl mx-auto px-8 py-12 bg-white border-t border-slate-100">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="section-title mb-8 text-slate-900">برنامه بازی‌ها در لیگ‌های مختلف</h2>
+            
+            <div class="space-y-8 text-slate-700">
+                <div>
+                    <h3 class="font-semibold text-xl mb-3 text-slate-900">لیگ برتر ایران</h3>
+                    <p class="content-paragraph">برنامه بازی‌های لیگ برتر ایران در فصل جاری با دقت و برنامه‌ریزی دقیق توسط فدراسیون فوتبال تدوین شده است. در این فصل، تیم‌های پرسپولیس، استقلال، سپاهان و تراکتور به عنوان مدعیان اصلی قهرمانی شناخته می‌شوند. برنامه بازی‌ها به گونه‌ای تنظیم شده که تیم‌های بزرگ در هفته‌های متوالی با حریفان سخت روبرو نشوند و فرصت کافی برای ریکاوری داشته باشند. برای مثال، پرسپولیس در هفته پانزدهم باید در ورزشگاه آزادی مقابل تراکتور صف‌آرایی کند که یکی از مهم‌ترین بازی‌های نیم‌فصل محسوب می‌شود. این مسابقه نه تنها از نظر امتیازی اهمیت بالایی دارد، بلکه از نظر روانی نیز می‌تواند تأثیر زیادی بر روند تیم‌ها در ادامه فصل بگذارد. هواداران می‌توانند با مراجعه به این بخش، برنامه کامل ۳۰ هفته لیگ برتر را مشاهده کنند و برای حضور در ورزشگاه یا تماشای بازی‌ها از طریق تلویزیون برنامه‌ریزی نمایند.</p>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold text-xl mb-3 text-slate-900">لیگ قهرمانان آسیا</h3>
+					<img 
+  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-Gk1JPSoEq6c9Tu9ImKYhO9UdQIbrKyKqycIjgQcCew&s=10" 
+  alt="تحلیل فرم تیم‌های اروپایی" 
+  style="width: 100%; max-width: 850px; height: 320px; object-fit: cover; display: block; margin: 24px auto; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.3);"
+>
+                    <p class="content-paragraph">در بخش لیگ قهرمانان آسیا، برنامه بازی‌های تیم‌های ایرانی بسیار فشرده است. استقلال و پرسپولیس که در گروه‌های مختلف قرار دارند، باید در فاصله کوتاهی چندین بازی رفت و برگشت را پشت سر بگذارند. برنامه این رقابت‌ها معمولاً در روزهای میانی هفته برگزار می‌شود تا تداخلی با بازی‌های داخلی نداشته باشد. برای مثال، استقلال در هفته‌های آینده باید مقابل الریان قطر و الشرطه عراق به میدان برود. این بازی‌ها نه تنها از نظر فنی چالش‌برانگیز هستند، بلکه از نظر سفر و شرایط آب و هوایی نیز برای بازیکنان دشوار محسوب می‌شوند. در این بخش از سایت، تمام جزئیات مربوط به زمان دقیق بازی‌ها، ورزشگاه میزبان و حتی پیش‌بینی آب و هوا در روز مسابقه ارائه شده است تا هواداران و کارشناسان بتوانند تحلیل دقیق‌تری داشته باشند.</p>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold text-xl mb-3 text-slate-900">جام حذفی و سایر رقابت‌ها</h3>
+                    <p class="content-paragraph">علاوه بر لیگ برتر و لیگ قهرمانان، برنامه بازی‌های جام حذفی نیز از اهمیت ویژه‌ای برخوردار است. در این رقابت‌ها که به صورت تک‌حذفی برگزار می‌شود، هر بازی می‌تواند سرنوشت یک تیم را تغییر دهد. برنامه بازی‌های جام حذفی معمولاً در روزهای تعطیل رسمی برگزار می‌شود تا تماشاگران بیشتری بتوانند در ورزشگاه حضور داشته باشند. همچنین رقابت‌های فوتبال ساحلی، فوتسال و لیگ‌های دسته پایین‌تر نیز در تقویم ورزشی قرار دارند. تمام این برنامه‌ها به صورت منظم به‌روزرسانی می‌شوند و در صورت تغییر به دلیل شرایط جوی یا مسائل امنیتی، سریعاً اطلاع‌رسانی خواهد شد. کاربران می‌توانند با فعال کردن نوتیفیکیشن، از آخرین تغییرات برنامه بازی‌ها مطلع شوند.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Important Matches -->
+    <div id="important" class="max-w-screen-2xl mx-auto px-8 py-14">
+        <h2 class="section-title mb-8 text-slate-900">مسابقات مهم پیش رو</h2>
+        
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="schedule-card bg-white p-7 rounded-3xl border border-slate-200">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <span class="league-badge">دربی</span>
+                    <span class="text-sm text-slate-500">۲۲ بهمن</span>
+                </div>
+                <div class="text-2xl font-bold mb-2">پرسپولیس - استقلال</div>
+                <p class="text-slate-600 leading-relaxed">این مسابقه یکی از حساس‌ترین بازی‌های فصل خواهد بود. هر دو تیم با انگیزه بالا وارد میدان می‌شوند و نتیجه این بازی می‌تواند رتبه آن‌ها در جدول را به طور چشمگیری تغییر دهد.</p>
+            </div>
+            
+            <div class="schedule-card bg-white p-7 rounded-3xl border border-slate-200">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <span class="league-badge">آسیایی</span>
+                    <span class="text-sm text-slate-500">۲۵ بهمن</span>
+                </div>
+                <div class="text-2xl font-bold mb-2">پرسپولیس - الدحیل</div>
+                <p class="text-slate-600 leading-relaxed">بازی رفت مرحله یک‌هشتم نهایی لیگ قهرمانان آسیا. پرسپولیس در این مسابقه به دنبال جبران نتایج ضعیف دور گروهی است و هواداران انتظار یک بازی هجومی و پرگل را دارند.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tips Section -->
+    <div id="tips" class="max-w-screen-2xl mx-auto px-8 py-14 bg-slate-900 text-white rounded-t-3xl">
+        <div class="max-w-3xl">
+            <h2 class="section-title mb-6 text-white">چگونه از برنامه بازی‌ها استفاده کنیم؟</h2>
+            <div class="space-y-6 text-slate-300 text-[15px] leading-relaxed">
+                <p>برای استفاده بهینه از برنامه بازی‌ها، توصیه می‌شود ابتدا لیگ مورد نظر خود را انتخاب کنید و سپس بر اساس تاریخ و ساعت، برنامه‌ریزی کنید. بسیاری از هواداران ترجیح می‌دهند بازی‌های تیم محبوب خود را در تقویم گوشی خود ذخیره کنند تا هیچ مسابقه‌ای را از دست ندهند. همچنین در این بخش، امکان فیلتر کردن بازی‌ها بر اساس لیگ، تیم و حتی نوع مسابقه (رفت یا برگشت) وجود دارد.</p>
+                <p>یکی دیگر از امکانات مهم این تقویم، نمایش همزمان بازی‌های پخش زنده از شبکه‌های تلویزیونی است. با این قابلیت، کاربران می‌توانند به راحتی متوجه شوند کدام بازی‌ها از تلویزیون پخش می‌شوند و کدام‌ها نیاز به تهیه بلیت یا اشتراک آنلاین دارند. این ویژگی به ویژه برای کسانی که علاقه‌مند به تماشای چندین بازی در یک روز هستند بسیار کاربردی است.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-slate-900 text-center py-8 text-slate-400 text-sm border-t border-slate-800">
+        <p>© ۱۴۰۳ تقویم ورزشی — تمام حقوق محفوظ است</p>
+    </footer>
+
+</body>
+</html>
